@@ -1,0 +1,89 @@
+<section class="hero">
+  <div>
+    <span class="eyebrow">Dashboard</span>
+    <h1>Welcome back, {{ auth.user()?.fullName?.split(' ')?.[0] }}</h1>
+    <p class="muted">
+      Signed in as <strong>{{ auth.user()?.userId }}</strong>
+      &middot; Role <strong>{{ auth.user()?.role }}</strong>
+      <ng-container *ngIf="auth.user()?.department">
+        &middot; {{ auth.user()?.department }}
+      </ng-container>
+    </p>
+  </div>
+
+  <div class="delay-controls">
+    <label>Simulate network delay</label>
+    <div class="chip-row">
+      <button (click)="setDelay(0)"    [class.active]="delayMs() === 0">Instant</button>
+      <button (click)="setDelay(1500)" [class.active]="delayMs() === 1500">1.5s</button>
+      <button (click)="setDelay(3000)" [class.active]="delayMs() === 3000">3s</button>
+      <button (click)="setDelay(5000)" [class.active]="delayMs() === 5000">5s</button>
+    </div>
+    <small>Records reload asynchronously after each change.</small>
+  </div>
+</section>
+
+<section class="stat-grid" *ngIf="!loading()">
+  <div class="stat-card">
+    <span class="stat-label">Total records visible</span>
+    <span class="stat-value">{{ data().length }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Verified</span>
+    <span class="stat-value text-green">{{ countByStatus('Verified') }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">In Progress</span>
+    <span class="stat-value text-blue">{{ countByStatus('In Progress') }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Pending</span>
+    <span class="stat-value text-amber">{{ countByStatus('Pending') }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Discrepant</span>
+    <span class="stat-value text-red">{{ countByStatus('Discrepant') }}</span>
+  </div>
+</section>
+
+<section class="table-card">
+  <header>
+    <h2>Verification records</h2>
+    <p class="muted" *ngIf="auth.isAdmin()">Admins see all records across the platform.</p>
+    <p class="muted" *ngIf="!auth.isAdmin()">You can only see records assigned to your account.</p>
+  </header>
+
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <p>Fetching records… (delay {{ delayMs() }} ms)</p>
+  </div>
+
+  <div class="error-banner" *ngIf="!loading() && errorMsg()">
+    {{ errorMsg() }}
+  </div>
+
+  <table *ngIf="!loading() && !errorMsg() && data().length > 0">
+    <thead>
+      <tr>
+        <th>Candidate</th>
+        <th>Check type</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Assigned to</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of data()">
+        <td class="strong">{{ r.candidateName }}</td>
+        <td>{{ r.checkType }}</td>
+        <td><span [class]="statusClass(r.status)">{{ r.status }}</span></td>
+        <td>{{ r.submittedAt | date: 'mediumDate' }}</td>
+        <td class="mono">{{ r.assignedTo }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty-state" *ngIf="!loading() && !errorMsg() && data().length === 0">
+    No records yet.
+  </div>
+</section>

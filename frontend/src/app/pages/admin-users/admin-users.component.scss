@@ -1,0 +1,196 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6366f1;
+    font-weight: 600;
+  }
+  h1 { font-size: 1.85rem; font-weight: 700; margin: 0.25rem 0 0.4rem; color: #0f172a; }
+  .muted { color: #64748b; margin: 0; font-size: 0.95rem; }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.25rem;
+  align-items: flex-start;
+
+  @media (max-width: 980px) { grid-template-columns: 1fr; }
+}
+
+.users-card, .form-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.users-card {
+  > header {
+    padding: 1.1rem 1.25rem;
+    h2 { font-size: 1.05rem; margin: 0; color: #0f172a; }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      padding: 0.7rem 1.25rem;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    tbody td {
+      padding: 0.8rem 1.25rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+      color: #334155;
+      &.mono   { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      &.muted  { color: #64748b; }
+      &.actions {
+        text-align: right;
+        white-space: nowrap;
+      }
+    }
+    tbody tr:hover { background: #fafbff; }
+    tbody tr.row-active { background: #eef2ff; }
+  }
+}
+
+.form-card {
+  padding: 1.1rem 1.25rem 1.25rem;
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    h2 { font-size: 1.05rem; margin: 0; color: #0f172a; }
+  }
+
+  form { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    > span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #334155;
+      small { color: #94a3b8; font-weight: 400; }
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      box-sizing: border-box;
+      &:focus {
+        outline: none;
+        background: white;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+      }
+    }
+  }
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.6);
+  }
+  &:disabled { opacity: 0.7; cursor: progress; }
+}
+
+.link-btn {
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  &:hover { text-decoration: underline; }
+  &.danger { color: #dc2626; }
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e0e7ff;
+  color: #4338ca;
+  &.pill-admin {
+    background: #fef3c7;
+    color: #b45309;
+  }
+}
+
+.loading-state {
+  padding: 3rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.error-banner {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.spinner-inline {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
